@@ -1,58 +1,194 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <title>Student Login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Welcome to Jenkins</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-    <link rel="stylesheet" href="style.css">
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(-45deg,
+                #141e30, #243b55, #11998e, #38ef7d);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            animation: float 12s infinite;
+        }
+
+        .bubble:nth-child(1) {
+            left: 10%;
+            width: 70px;
+            height: 70px;
+        }
+
+        .bubble:nth-child(2) {
+            left: 30%;
+            animation-duration: 15s;
+        }
+
+        .bubble:nth-child(3) {
+            left: 70%;
+            width: 90px;
+            height: 90px;
+            animation-duration: 18s;
+        }
+
+        .bubble:nth-child(4) {
+            left: 90%;
+            animation-duration: 13s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .login-box {
+            position: relative;
+            z-index: 2;
+            width: 350px;
+            padding: 40px 30px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h2 {
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border-color: #11998e;
+            box-shadow: 0 0 10px rgba(17,153,142,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(17,153,142,0.4);
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
 
-        <div class="card">
+    <div class="login-box">
 
-            <h1>🚀 Welcome to Jenkins!</h1>
+        <h2>Student Login</h2>
 
-            <h2>Automate Everything</h2>
+        <p class="subtitle">Welcome back! Login to continue.</p>
 
-            <p>
-                Your journey into Continuous Integration
-                and Continuous Delivery starts here.
-            </p>
+        <form th:action="@{/login}" method="post">
 
-            <div class="features">
-
-                <div class="feature">
-                    <h3>⚙️</h3>
-                    <h4>Build Automation</h4>
-                    <p>Automate your builds.</p>
-                </div>
-
-                <div class="feature">
-                    <h3>🔄</h3>
-                    <h4>Continuous Integration</h4>
-                    <p>Integrate code continuously.</p>
-                </div>
-
-                <div class="feature">
-                    <h3>🚀</h3>
-                    <h4>Continuous Delivery</h4>
-                    <p>Deliver applications faster.</p>
-                </div>
-
+            <div class="input-box">
+                <input type="text"
+                       name="username"
+                       placeholder="Enter Username"
+                       required>
             </div>
 
-            <button>Jenkins Learning Project</button>
+            <div class="input-box">
+                <input type="password"
+                       name="password"
+                       placeholder="Enter Password"
+                       required>
+            </div>
 
-            <footer>
-                Created with Java, Maven & Spring Boot
-            </footer>
+            <button type="submit">Login</button>
 
+        </form>
+
+        <div class="footer">
+            © 2026 Student Login System
         </div>
 
     </div>
